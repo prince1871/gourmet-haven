@@ -44,7 +44,7 @@ html.dark {
 
 /* Glassmorphism utility */
 .glassmism {
-    background: rgba(255, 250, 245, 0.9);
+    background: rgba(255, 250, 245, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(249, 115, 22, 0.12);
@@ -53,6 +53,261 @@ html.dark {
 .dark .glassmism {
     background: rgba(15, 23, 42, 0.82);
     border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+/* Dashboard theme foundation: scoped here so every dashboard surface changes together. */
+#dashboard,
+#dashboard #hero,
+#dashboard #menu-section,
+#dashboard #testimonials {
+    background-color: #fffaf5;
+    color: #1e293b;
+}
+
+html.dark #dashboard,
+html.dark #dashboard #hero,
+html.dark #dashboard #menu-section,
+html.dark #dashboard #testimonials {
+    background-color: #020617;
+    color: #f8fafc;
+    color-scheme: dark;
+}
+
+html.dark #dashboard #management-section {
+    background-color: #0f172a;
+    border-color: #1e293b;
+}
+
+html.dark #dashboard #menu-section > .rounded-3xl,
+html.dark #dashboard #menu-grid > article,
+html.dark #dashboard #management-section .bg-white,
+html.dark #dashboard #testimonials .bg-white,
+html.dark #dashboard #cart-sidebar,
+html.dark #dashboard #mobile-sidebar,
+html.dark #dashboard footer {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+
+html.dark #dashboard .menu-image-frame,
+html.dark #dashboard #cart-sidebar > div:last-child,
+html.dark #dashboard input,
+html.dark #dashboard textarea,
+html.dark #dashboard select,
+html.dark #dashboard option {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html.dark #dashboard .text-slate-800,
+html.dark #dashboard .text-slate-700,
+html.dark #dashboard .text-slate-600,
+html.dark #dashboard .text-slate-500,
+html.dark #dashboard .text-slate-400 {
+    color: #cbd5e1 !important;
+}
+
+html.dark #dashboard h1,
+html.dark #dashboard h2,
+html.dark #dashboard h3,
+html.dark #dashboard h4 {
+    color: #f8fafc;
+}
+
+html.dark #dashboard .border-slate-100,
+html.dark #dashboard .border-slate-200,
+html.dark #dashboard .border-orange-100 {
+    border-color: #334155 !important;
+}
+
+/* Light theme typography: readable hierarchy with a strong, refined contrast. */
+html:not(.dark) #dashboard,
+html:not(.dark) #dashboard #hero,
+html:not(.dark) #dashboard #menu-section,
+html:not(.dark) #dashboard #testimonials {
+    color: #172033 !important;
+}
+
+html:not(.dark) #dashboard h1,
+html:not(.dark) #dashboard h2,
+html:not(.dark) #dashboard h3,
+html:not(.dark) #dashboard h4,
+html:not(.dark) #dashboard .text-slate-900,
+html:not(.dark) #dashboard .text-slate-800,
+html:not(.dark) #dashboard .text-slate-700 {
+    color: #172033 !important;
+}
+
+html:not(.dark) #dashboard .text-slate-600,
+html:not(.dark) #dashboard .text-slate-500,
+html:not(.dark) #dashboard .text-slate-400 {
+    color: #334155 !important;
+}
+
+/* Consistent menu-card rhythm: same image frame and card height, without cropping images. */
+#menu-grid {
+    grid-auto-rows: 1fr;
+}
+
+#menu-grid .menu-card {
+    display: flex;
+    min-height: 29rem;
+    height: 100%;
+    flex-direction: column;
+}
+
+#menu-grid .menu-image-frame {
+    height: 14rem;
+    flex: 0 0 14rem;
+}
+
+#menu-grid .menu-item-image {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+#menu-grid .menu-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+#menu-grid .menu-description {
+    display: -webkit-box;
+    min-height: 3.75rem;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+#menu-grid .menu-card-content > div:last-child {
+    margin-top: auto;
+}
+
+/* Menu cards use a dark surface in both themes, so their content must stay high-contrast. */
+#menu-grid .menu-card,
+#menu-grid .menu-card .text-slate-800,
+#menu-grid .menu-card .text-slate-700,
+#menu-grid .menu-card .text-slate-600,
+#menu-grid .menu-card .text-slate-500,
+#menu-grid .menu-card .text-slate-400 {
+    color: #ffffff !important;
+}
+
+#menu-grid .menu-card .menu-card-title {
+    color: #ffffff !important;
+}
+
+#menu-grid .menu-card .menu-card-description {
+    color: #e2e8f0 !important;
+}
+
+#menu-grid .menu-card .menu-card-meta {
+    color: #cbd5e1 !important;
+}
+
+/* High-contrast admin and review content for the dark dashboard. */
+html.dark #dashboard #management-section,
+html.dark #dashboard #testimonials {
+    color: #ffffff;
+}
+
+html.dark #dashboard #management-section h3,
+html.dark #dashboard #testimonials h2,
+html.dark #dashboard #testimonials h4 {
+    color: #ffffff !important;
+}
+
+html.dark #dashboard #management-section label,
+html.dark #dashboard #management-section th,
+html.dark #dashboard #management-section td,
+html.dark #dashboard #management-section p,
+html.dark #dashboard #testimonials p,
+html.dark #dashboard #testimonials .text-slate-500,
+html.dark #dashboard #testimonials .text-slate-600 {
+    color: #ffffff !important;
+}
+
+html.dark #dashboard #management-section input,
+html.dark #dashboard #management-section textarea,
+html.dark #dashboard #management-section select {
+    color: #f8fafc !important;
+    background-color: #1e293b !important;
+    border-color: #475569 !important;
+}
+
+html.dark #dashboard #management-section input::placeholder,
+html.dark #dashboard #management-section textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1;
+}
+
+html.dark #dashboard #management-section thead,
+html.dark #dashboard #management-section tbody,
+html.dark #dashboard #testimonials .bg-white {
+    border-color: #334155 !important;
+}
+
+html.dark #dashboard #testimonials .text-orange-500 {
+    color: #fb923c !important;
+}
+
+@media (max-width: 639px) {
+    #menu-grid .menu-card {
+        min-height: 27.5rem;
+    }
+
+    #menu-grid .menu-image-frame {
+        height: 13rem;
+        flex-basis: 13rem;
+    }
+}
+
+/* Light theme: dark text on light surfaces, with white text reserved for dark menu cards. */
+html:not(.dark) #dashboard #management-section {
+    background-color: #fff7ed;
+    border-color: #fed7aa;
+}
+
+html:not(.dark) #dashboard #management-section .bg-white,
+html:not(.dark) #dashboard #testimonials .bg-white,
+html:not(.dark) #dashboard #cart-sidebar,
+html:not(.dark) #dashboard #mobile-sidebar,
+html:not(.dark) #dashboard footer {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #172033 !important;
+}
+
+html:not(.dark) #dashboard #management-section label,
+html:not(.dark) #dashboard #management-section th,
+html:not(.dark) #dashboard #management-section td,
+html:not(.dark) #dashboard #testimonials p,
+html:not(.dark) #dashboard #testimonials h4 {
+    color: #172033 !important;
+}
+
+html:not(.dark) #dashboard #management-section input,
+html:not(.dark) #dashboard #management-section textarea,
+html:not(.dark) #dashboard #management-section select {
+    background-color: #fffaf5 !important;
+    border-color: #cbd5e1 !important;
+    color: #172033 !important;
+}
+
+html:not(.dark) #dashboard #management-section input::placeholder,
+html:not(.dark) #dashboard #management-section textarea::placeholder {
+    color: #64748b !important;
+    opacity: 1;
+}
+
+html:not(.dark) #dashboard #menu-grid .menu-card {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+    color: #ffffff !important;
 }
 
 #theme-toggle {

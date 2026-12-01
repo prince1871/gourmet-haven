@@ -9,6 +9,10 @@
             const destination = localStorage.getItem('gourmet-haven-account') ? 'login.html' : 'signup.html';
             window.location.replace(destination);
         }
+
+        const savedTheme = localStorage.getItem('gourmet-haven-theme');
+        const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', (savedTheme || preferredTheme) === 'dark');
     </script>
     <script>
         tailwind.config = {
@@ -30,7 +34,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-orange-50/40 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 font-sans min-h-screen flex flex-col overflow-x-hidden">
+<body id="dashboard" class="bg-orange-50/40 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 font-sans min-h-screen flex flex-col overflow-x-hidden">
 
     <div id="preloader" class="fixed inset-0 z-50 bg-slate-900 flex flex-col items-center justify-center transition-opacity duration-500">
         <div class="relative w-16 h-16 sm:w-24 sm:h-24">
@@ -61,7 +65,7 @@
                     <i class="fas fa-shopping-basket text-base sm:text-lg"></i>
                     <span id="cart-badge" class="absolute top-0 right-0 bg-orange-500 text-white text-[10px] w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center rounded-full font-bold shadow-xs hidden">0</span>
                 </button>
-                <button onclick="triggerLogout()" class="hidden sm:flex px-4 py-2 bg-slate-200 dark:bg-slate-800 rounded-xl hover:bg-rose-500 hover:text-white transition text-sm font-semibold items-center gap-2">
+                <button onclick="triggerLogout()" class="hidden sm:flex px-4 py-2 bg-slate-700 text-white dark:bg-slate-800 rounded-xl hover:bg-rose-500 transition text-sm font-semibold items-center gap-2">
                     <i class="fas fa-sign-out-alt"></i> Logout
                 </button>
                 <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-xl sm:text-2xl" aria-label="Toggle Menu">

@@ -189,20 +189,20 @@ function renderMenu(items) {
     grid.classList.toggle("hidden", items.length === 0);
 
     grid.innerHTML = items.map((item) => `
-        <article class="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:hover:shadow-black/20">
+        <article class="menu-card group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:hover:shadow-black/20">
             <div class="menu-image-frame relative flex w-full items-center justify-center overflow-hidden bg-slate-100 p-2 dark:bg-slate-800">
                 <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="menu-item-image block h-auto max-h-[55svh] w-auto max-w-full object-contain transition duration-500">
                 <span class="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-700 shadow-sm backdrop-blur dark:bg-slate-900/95 dark:text-slate-200 sm:left-3 sm:top-3 sm:px-3 sm:py-1.5 sm:text-[10px]">${escapeHtml(item.category)}</span>
                 <span class="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-slate-950/75 px-2 py-1 text-[9px] font-bold text-white backdrop-blur sm:right-3 sm:top-3 sm:px-2.5 sm:py-1.5 sm:text-[10px]"><i class="fas fa-star text-amber-400"></i> 4.9</span>
             </div>
-            <div class="p-4 sm:p-5">
+            <div class="menu-card-content p-4 sm:p-5">
                 <div class="flex items-start justify-between gap-3">
-                    <h3 class="text-base font-bold leading-snug">${escapeHtml(item.name)}</h3>
+                    <h3 class="menu-card-title text-base font-bold leading-snug">${escapeHtml(item.name)}</h3>
                     <span class="shrink-0 text-lg font-black text-orange-500">$${Number(item.price).toFixed(2)}</span>
                 </div>
-                <p class="mt-2 min-h-10 text-xs leading-relaxed text-slate-500 dark:text-slate-400">${escapeHtml(item.desc)}</p>
+                <p class="menu-description menu-card-description mt-2 min-h-10 text-xs leading-relaxed">${escapeHtml(item.desc)}</p>
                 <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400"><i class="fas fa-leaf text-emerald-500"></i> Chef's pick</span>
+                    <span class="menu-card-meta inline-flex items-center gap-1.5 text-[11px] font-semibold"><i class="fas fa-leaf text-emerald-400"></i> Chef's pick</span>
                     <button type="button" onclick="addMenuItemToCart(${item.id})" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-orange-500 dark:bg-orange-500 dark:hover:bg-orange-600"><i class="fas fa-plus"></i> Add</button>
                 </div>
             </div>
